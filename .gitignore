@@ -1,0 +1,7 @@
+# Saved real pages can hold live session cookies. Never commit them.
+tmp/
+
+# Build output
+dist/
+
+.DS_Store

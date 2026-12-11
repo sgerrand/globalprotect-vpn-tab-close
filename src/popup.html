@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Closer for GlobalProtect</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <section id="current" hidden>
+      <p id="current-status"></p>
+      <button id="toggle" type="button"></button>
+    </section>
+
+    <section>
+      <h2>Sites</h2>
+      <p id="empty">
+        No sites yet. Open this menu on your VPN's "Authentication Complete"
+        page to add one.
+      </p>
+      <ul id="sites"></ul>
+    </section>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

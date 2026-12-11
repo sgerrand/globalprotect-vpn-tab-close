@@ -1,0 +1,12 @@
+{
+  "name": "paloalto-vpn-tab-close",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that closes the GlobalProtect VPN sign-in tab",
+  "license": "MIT",
+  "scripts": {
+    "test": "bun test",
+    "test:e2e": "bun test ./test/e2e/extension.e2e.js",
+    "build": "./build.sh"
+  }
+}
