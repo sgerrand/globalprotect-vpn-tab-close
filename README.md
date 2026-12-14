@@ -98,14 +98,33 @@ This makes a zip in `dist/` that you can upload to the Chrome Web Store.
 
 ## Release
 
-1. Change `version` in `manifest.json` and commit it.
-2. Tag that commit with the same version, starting with `v`, and push the tag:
+Releases are made by [release-please](https://github.com/googleapis/release-please).
+Do not change `version` in `manifest.json` by hand.
 
-   ```sh
-   git tag v0.2.0
-   git push origin v0.2.0
-   ```
+1. Write commit messages as [Conventional Commits](https://www.conventionalcommits.org/).
+   `fix:` makes a patch release and `feat:` makes a minor release.
+2. After each push to `main`, GitHub runs the tests. If they pass, it opens or
+   updates a release pull request. That pull request sets the new version in
+   `manifest.json` and adds the changes to `CHANGELOG.md`.
+3. Merge the release pull request when you want to release.
 
-GitHub then runs the tests, builds the zip and adds it to a new release on
-the repo's Releases page. It stops if the tag does not match the version in
-`manifest.json`. You still upload the zip to the Chrome Web Store yourself.
+GitHub then makes a draft release, builds the zip, attaches it and publishes
+the release. If the build fails, the release stays a draft. You still upload
+the zip to the Chrome Web Store yourself.
+
+### One-time setup
+
+The release workflow uses the
+[Release Mate](https://github.com/release-mate/action) GitHub App, so that the
+release pull request runs CI like any other pull request.
+
+1. [Register a GitHub App](https://github.com/settings/apps/new) on your
+   account. Turn off webhooks. Give it read and write access to
+   **Contents**, **Pull requests** and **Issues**.
+2. Make a private key for it and note its Client ID.
+3. Install the app on this repo only.
+4. Add two repo secrets (**Settings → Secrets and variables → Actions**):
+   `RELEASE_MATE_CLIENT_ID` and `RELEASE_MATE_PRIVATE_KEY` (the whole `.pem`
+   file).
+
+Until this is done, the release workflow fails after the tests pass.

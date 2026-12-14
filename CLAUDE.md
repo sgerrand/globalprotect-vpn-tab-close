@@ -87,10 +87,18 @@ The flow spans several files:
 - CI (`.github/workflows/ci.yml`) runs both on pushes to `main` and on PRs,
   with the runner's Google Chrome and the Bun version in `package.json`'s
   `packageManager`. Actions are pinned to commit SHAs; Dependabot updates them.
-- Pushing a `v*` tag runs `.github/workflows/release.yml`: it checks the tag
-  equals `v` + `manifest.json`'s `version`, calls `ci.yml` (`workflow_call`),
-  runs `build.sh` and attaches the zip to a GitHub release. Uploading to the
-  Chrome Web Store is still manual.
+- Releases use release-please. Every push to `main` runs
+  `.github/workflows/release.yml`: `ci.yml` (`workflow_call`) first, then
+  release-please through `release-mate/action`'s reusable workflow, which uses
+  a GitHub App token (secrets `RELEASE_MATE_CLIENT_ID`,
+  `RELEASE_MATE_PRIVATE_KEY`) so the release PR triggers CI. Merging the
+  release PR creates a draft release plus tag (`draft` and `force-tag-creation`
+  in `release-please-config.json`); the `publish` job checks the tag matches
+  `manifest.json`, runs `build.sh`, uploads the zip and publishes the draft.
+  Uploading to the Chrome Web Store is still manual.
+- release-please owns `manifest.json`'s `version` (via `extra-files`),
+  `.release-please-manifest.json` and `CHANGELOG.md`; don't edit them by hand.
+  Version bumps come from Conventional Commit types, so commit messages matter.
 
 ## Sensitive files
 
