@@ -5,7 +5,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 version=$(sed -n 's/^ *"version": *"\([^"]*\)".*/\1/p' manifest.json | head -n 1)
-out="dist/paloalto-vpn-tab-close-${version}.zip"
+out="dist/globalprotect-vpn-tab-close-${version}.zip"
 
 mkdir -p dist
 rm -f "$out"
