@@ -78,7 +78,15 @@ See [testing/README.md](testing/README.md) for the checks you still need to
 do by hand.
 
 Do not commit pages saved from a real sign-in. They hold real session
-cookies. `tmp/` is ignored by git for this.
+cookies. `tmp/` is ignored by git for this. Before you commit, run:
+
+```sh
+bun run check:leaks
+```
+
+It looks for real cookies in your files. Test pages must use a fake cookie
+that starts with `FAKE`. CI runs the same check on every commit, but by then
+the cookie is already public, so check first.
 
 ## Build
 

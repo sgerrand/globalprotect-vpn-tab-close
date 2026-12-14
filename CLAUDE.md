@@ -15,6 +15,7 @@ bun test                                   # unit tests (test/*.test.js)
 bun test -t "acsMatchesFor"                # tests whose name matches
 bun test test/sites.test.js                # one file
 bun run test:e2e                           # headless Chrome end-to-end test
+bun run check:leaks                        # look for real sign-in cookies (add --history for all commits)
 bun test ./test/e2e/extension.e2e.js -t prerender   # one e2e test
 ./build.sh                                 # zip for the Chrome Web Store -> dist/
 python3 -m http.server 8080 --directory testing/fixtures   # fake pages for manual testing
@@ -92,3 +93,9 @@ The flow spans several files:
 `tmp/` (gitignored) holds pages saved from real sign-ins, which contain live
 session cookies. Never commit them or copy them into fixtures; fixtures use fake
 payloads (`FAKE-COOKIE-FOR-TESTING`).
+
+`scripts/check-leaks.js` (run in CI with `--history`) fails on any
+`<prelogin-cookie>` whose value doesn't start with `FAKE`, including ones inside
+base64 `globalprotectcallback:` payloads. It prints only where, never the value.
+Tests that need a real-looking cookie must build the tag from pieces (see
+`test/check-leaks.test.js`), or the check fails on the test itself.

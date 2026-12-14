@@ -8,6 +8,7 @@
   "scripts": {
     "test": "bun test",
     "test:e2e": "bun test ./test/e2e/extension.e2e.js",
+    "check:leaks": "bun scripts/check-leaks.js",
     "build": "./build.sh"
   }
 }
