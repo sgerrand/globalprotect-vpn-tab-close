@@ -83,6 +83,9 @@ The flow spans several files:
   Chrome.
 - Not covered automatically (see `testing/README.md`): the popup's allow
   prompt, losing focus to another app, and the real "Open GlobalProtect?" prompt.
+- CI (`.github/workflows/ci.yml`) runs both on pushes to `main` and on PRs,
+  with the runner's Google Chrome and the Bun version in `package.json`'s
+  `packageManager`. Actions are pinned to commit SHAs.
 
 ## Sensitive files
 

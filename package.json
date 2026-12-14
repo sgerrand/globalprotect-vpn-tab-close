@@ -4,6 +4,7 @@
   "type": "module",
   "description": "Chrome extension that closes the GlobalProtect VPN sign-in tab",
   "license": "MIT",
+  "packageManager": "bun@1.4.4",
   "scripts": {
     "test": "bun test",
     "test:e2e": "bun test ./test/e2e/extension.e2e.js",
