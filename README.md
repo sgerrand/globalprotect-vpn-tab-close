@@ -108,9 +108,11 @@ Do not change `version` in `manifest.json` by hand.
    `manifest.json` and adds the changes to `CHANGELOG.md`.
 3. Merge the release pull request when you want to release.
 
-GitHub then makes a draft release, builds the zip, attaches it and publishes
-the release. If the build fails, the release stays a draft. You still upload
-the zip to the Chrome Web Store yourself.
+GitHub then makes a draft release and a version tag. The tag starts the
+**Publish** workflow, which builds the zip, attaches it and publishes the
+release. If that fails, the release stays a draft: fix the problem, then
+re-run the failed Publish run from the **Actions** tab. Do not push version
+tags by hand. You still upload the zip to the Chrome Web Store yourself.
 
 ### One-time setup
 

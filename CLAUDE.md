@@ -93,9 +93,13 @@ The flow spans several files:
   a GitHub App token (secrets `RELEASE_MATE_CLIENT_ID`,
   `RELEASE_MATE_PRIVATE_KEY`) so the release PR triggers CI. Merging the
   release PR creates a draft release plus tag (`draft` and `force-tag-creation`
-  in `release-please-config.json`); the `publish` job checks the tag matches
-  `manifest.json`, runs `build.sh`, uploads the zip and publishes the draft.
-  Uploading to the Chrome Web Store is still manual.
+  in `release-please-config.json`).
+- The `v*` tag push starts `.github/workflows/publish.yml`. That only works
+  because the tag is made with the app token: tags made with `GITHUB_TOKEN`
+  start no workflows, and draft releases fire no `release` events. It checks
+  the tag matches `manifest.json`, runs `build.sh`, waits up to 5 minutes for
+  the draft to exist (the tag can come first), uploads the zip and publishes
+  the draft. Uploading to the Chrome Web Store is still manual.
 - release-please owns `manifest.json`'s `version` (via `extra-files`),
   `.release-please-manifest.json` and `CHANGELOG.md`; don't edit them by hand.
   Version bumps come from Conventional Commit types, so commit messages matter.

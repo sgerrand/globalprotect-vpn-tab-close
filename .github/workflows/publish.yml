@@ -1,0 +1,70 @@
+name: Publish
+
+# Runs when a version tag is pushed. release-please makes that tag (through
+# Release Mate's GitHub App token) together with a draft release, after the
+# tests pass in release.yml. This workflow builds the zip, attaches it to the
+# draft and publishes it.
+#
+# A tag made with GITHUB_TOKEN would not start this workflow, so it relies on
+# the app token.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions: {}
+
+# Never publish the same tag twice at once, and never cancel one halfway.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Build and publish release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to upload the zip and publish the draft release
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Check out the tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check tag matches manifest version
+        run: |
+          version=$(jq -r .version manifest.json)
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Tag $TAG does not match manifest.json version $version (want v$version)."
+            exit 1
+          fi
+
+      - name: Build zip
+        run: ./build.sh
+
+      # The tag can arrive before release-please has finished making the draft.
+      - name: Wait for the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for attempt in $(seq 1 20); do
+            if gh release view "$TAG" --json tagName > /dev/null 2>&1; then
+              exit 0
+            fi
+            echo "No release for $TAG yet (try $attempt of 20). Waiting 15s."
+            sleep 15
+          done
+          echo "::error::No release for $TAG after 5 minutes. Tags are meant to come from release-please, not be pushed by hand."
+          exit 1
+
+      - name: Attach zip and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release upload "$TAG" dist/*.zip --clobber
+          gh release edit "$TAG" --draft=false
