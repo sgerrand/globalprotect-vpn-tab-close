@@ -86,7 +86,11 @@ The flow spans several files:
   prompt, losing focus to another app, and the real "Open GlobalProtect?" prompt.
 - CI (`.github/workflows/ci.yml`) runs both on pushes to `main` and on PRs,
   with the runner's Google Chrome and the Bun version in `package.json`'s
-  `packageManager`. Actions are pinned to commit SHAs.
+  `packageManager`. Actions are pinned to commit SHAs; Dependabot updates them.
+- Pushing a `v*` tag runs `.github/workflows/release.yml`: it checks the tag
+  equals `v` + `manifest.json`'s `version`, calls `ci.yml` (`workflow_call`),
+  runs `build.sh` and attaches the zip to a GitHub release. Uploading to the
+  Chrome Web Store is still manual.
 
 ## Sensitive files
 

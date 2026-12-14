@@ -95,3 +95,17 @@ the cookie is already public, so check first.
 ```
 
 This makes a zip in `dist/` that you can upload to the Chrome Web Store.
+
+## Release
+
+1. Change `version` in `manifest.json` and commit it.
+2. Tag that commit with the same version, starting with `v`, and push the tag:
+
+   ```sh
+   git tag v0.2.0
+   git push origin v0.2.0
+   ```
+
+GitHub then runs the tests, builds the zip and adds it to a new release on
+the repo's Releases page. It stops if the tag does not match the version in
+`manifest.json`. You still upload the zip to the Chrome Web Store yourself.
