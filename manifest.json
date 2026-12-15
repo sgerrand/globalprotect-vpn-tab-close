@@ -4,7 +4,11 @@
   "version": "0.1.0",
   "description": "Closes the browser tab that GlobalProtect VPN leaves open after you sign in.",
   "minimum_chrome_version": "102",
-  "permissions": ["activeTab", "scripting", "storage"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
   "optional_host_permissions": [
     "https://*/*",
     "http://localhost/*",
