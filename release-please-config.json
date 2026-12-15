@@ -5,7 +5,6 @@
   "bump-minor-pre-major": true,
   "draft": true,
   "force-tag-creation": true,
-  "pull-request-header": ":tipping_hand_person: These changes",
   "packages": {
     ".": {
       "extra-files": [
