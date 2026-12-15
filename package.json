@@ -1,5 +1,5 @@
 {
-  "name": "globalprotect-vpn-tab-close",
+  "name": "globalprotect-vpn-tab-closer",
   "private": true,
   "type": "module",
   "description": "Chrome extension that closes the GlobalProtect VPN sign-in tab",
